@@ -52,8 +52,8 @@ body:
     attributes:
       label: Launcher Version / 启动器版本
       description: |
-        Please enter the Fold Craft Launcher version you are using. You can find it in the launcher about page.
-        请输入你正在使用的 Fold Craft Launcher 版本，可以在启动器的关于页内查看。
+        Please enter the NovarLauncher version you are using. You can find it in the launcher about page.
+        请输入你正在使用的 NovarLauncher 版本，可以在启动器的关于页内查看。
       placeholder: e.g. 1.3.3.5 / 例如1.3.3.5
     validations:
       required: true
@@ -88,8 +88,8 @@ body:
     attributes:
       label: Game Version / 游戏版本
       description: |
-        If you are having trouble launching a game that was automatically downloaded through the Fold Craft Launcher, please enter the version of the game you are launching.
-        如果你在启动通过 Fold Craft Launcher 自动下载的游戏时遇到问题，请输入你要启动的游戏版本。
+        If you are having trouble launching a game that was automatically downloaded through the NovarLauncher, please enter the version of the game you are launching.
+        如果你在启动通过 NovarLauncher 自动下载的游戏时遇到问题，请输入你要启动的游戏版本。
       placeholder: e.g. 1.20.1 / 1.21.4 / 26.2
   - type: input
     id: game-modify

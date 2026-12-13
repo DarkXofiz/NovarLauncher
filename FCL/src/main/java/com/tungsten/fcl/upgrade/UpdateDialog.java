@@ -119,7 +119,7 @@ public class UpdateDialog extends FCLDialog implements View.OnClickListener {
             Schedulers.androidUIThread().execute(() -> {
                 TaskExecutor executor = Task.composeAsync(() -> {
                     FileDownloadTask task = new FileDownloadTask(NetworkUtils.toURL(getTargetArchUrl()), new File(FCLPath.CACHE_DIR, "FoldCraftLauncher.apk"));
-                    task.setName("FoldCraftLauncher");
+                    task.setName("NovarLauncher");
                     return task.whenComplete(Schedulers.androidUIThread(), exception -> {
                         if (exception == null) {
                             Intent intent = new Intent(Intent.ACTION_VIEW);

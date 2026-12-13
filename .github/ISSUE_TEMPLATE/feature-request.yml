@@ -1,7 +1,7 @@
 name: Feature Request / 功能请求
 description: |
-  Propose new features for Fold Craft Launcher.
-  为 Fold Craft Launcher 提出新功能。
+  Propose new features for NovarLauncher.
+  为 NovarLauncher 提出新功能。
 labels: enhancement/增强
 body:
 - type: markdown
