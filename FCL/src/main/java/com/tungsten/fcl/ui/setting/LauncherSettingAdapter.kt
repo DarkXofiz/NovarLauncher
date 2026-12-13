@@ -302,20 +302,6 @@ class LauncherSettingAdapter(
                 R.string.settings_launcher_ignore_notch_desc,
                 group = SettingGroup.Launcher
             ),
-            Row.SwitchRow(
-                R.string.settings_launcher_swap_menus,
-                { prefs.getBoolean("swapMenus", false) },
-                LauncherSettingTag.SWITCH_SWAP_MENUS,
-                R.string.settings_launcher_swap_menus_desc,
-                group = SettingGroup.Launcher
-            ),
-            Row.SwitchRow(
-                R.string.settings_launcher_close_skin_view,
-                { ThemeEngine.getInstance().getTheme().closeSkinModel },
-                LauncherSettingTag.SWITCH_CLOSE_SKIN_MODEL,
-                R.string.settings_launcher_close_skin_view_desc,
-                group = SettingGroup.Launcher
-            ),
             Row.SeekBarRow(
                 R.string.settings_launcher_animation_speed, 20, 1,
                 { ThemeEngine.getInstance().getTheme().animationSpeed },

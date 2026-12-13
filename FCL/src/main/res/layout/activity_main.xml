@@ -13,337 +13,569 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/left_menu"
-        android:layout_width="wrap_content"
+    <ImageView
+        android:id="@+id/home_art"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@drawable/bg_game_menu"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:elevation="100dp"
-        android:paddingStart="5dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="5dp"
-        android:paddingBottom="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/novara_home_bg"
+        app:layout_constraintBottom_toTopOf="@id/status_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/left_menu"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/ui_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/status_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/left_menu"
+        app:layout_constraintTop_toBottomOf="@id/top_bar" />
+
+    <com.mio.ui.view.DesignScaleLayout
+        android:id="@+id/brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="2dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/home"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/ic_baseline_home_24"
-            app:layout_constraintBottom_toTopOf="@id/manage"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout
+            android:layout_width="330px"
+            android:layout_height="131px"
+            android:background="@drawable/bg_nv_brand"
+            android:gravity="center_vertical"
+            android:paddingStart="34px">
 
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/manage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/ic_baseline_build_24"
-            app:layout_constraintBottom_toTopOf="@id/download"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/home" />
+            <ImageView
+                android:layout_width="92px"
+                android:layout_height="92px"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_novara_logo" />
 
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/download"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/ic_baseline_cloud_download_24"
-            app:layout_constraintBottom_toTopOf="@id/controller"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/manage" />
-
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/controller"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/ic_baseline_videogame_asset_24"
-            app:layout_constraintBottom_toTopOf="@id/multiplayer"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/download" />
-
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/multiplayer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/ic_outline_account_tree_24"
-            app:layout_constraintBottom_toTopOf="@id/setting"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/controller" />
-
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/setting"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/ic_baseline_settings_24"
-            app:layout_constraintBottom_toTopOf="@id/back"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/multiplayer" />
-
-        <com.tungsten.fcllibrary.component.view.FCLMenuView
-            android:id="@+id/back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/ic_baseline_arrow_back_24"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/setting" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/right_menu"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_right_menu"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:elevation="100dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintWidth_percent="0.25">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/right_menu_content"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <com.mio.ui.view.WaveProgressView
-                android:id="@+id/download_wave_progress"
-                android:layout_width="0dp"
-                android:layout_height="28dp"
-                android:layout_marginHorizontal="10dp"
-                android:visibility="gone"
-                app:layout_constraintBottom_toTopOf="@id/account"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/account"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:clipChildren="false"
-                android:clipToPadding="false"
-                android:focusable="true"
-                app:layout_constraintBottom_toTopOf="@id/version_card"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/download_wave_progress">
+                android:layout_marginStart="24px"
+                android:lineSpacingMultiplier="0.95"
+                android:text="Novara\nLauncher"
+                android:textColor="#FFFFFF"
+                android:textSize="28px"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.mio.ui.view.DesignScaleLayout>
 
-                <com.tungsten.fcllibrary.component.view.FCLImageView
-                    android:id="@+id/avatar"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:elevation="50dp"
-                    android:focusable="true"
-                    android:stateListAnimator="@xml/anim_scale_large"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+    <com.mio.ui.view.DesignScaleLayout
+        android:id="@+id/left_menu"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:elevation="1dp"
+        app:layout_constraintBottom_toTopOf="@id/status_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/brand">
+
+        <LinearLayout
+            android:layout_width="273px"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_nv_sidebar"
+            android:orientation="vertical"
+            android:paddingTop="30px"
+            android:paddingBottom="28px">
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/home"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_home" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/nv_home"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/versions"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="6px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_cube" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/nv_versions"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/download"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_puzzle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/novar_mods"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/packs"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_brush" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/nv_resource_packs"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/setting"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_gear" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/novar_settings"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/about"
+                android:layout_width="match_parent"
+                android:layout_height="62px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_info" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/about"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/manage"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_folder" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/manage"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/controller"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_sliders" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/controller"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/multiplayer"
+                android:layout_width="match_parent"
+                android:layout_height="73px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_cube" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/terracotta"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0px"
+                android:layout_weight="1" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:layout_marginHorizontal="18px"
+                android:layout_marginBottom="14px"
+                android:background="#26FFFFFF" />
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/discord"
+                android:layout_width="match_parent"
+                android:layout_height="58px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_discord" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="Discord"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+            <com.mio.ui.view.NavItem
+                android:id="@+id/github"
+                android:layout_width="match_parent"
+                android:layout_height="58px"
+                android:layout_marginTop="0px"
+                android:layout_marginEnd="9px"
+                android:background="@drawable/bg_nv_nav"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="38px">
+
+                <ImageView
+                    android:layout_width="36px"
+                    android:layout_height="36px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_github" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28px"
+                    android:maxLines="1"
+                    android:text="@string/novar_github"
+                    android:textColor="#E8EAF0"
+                    android:textSize="19px" />
+            </com.mio.ui.view.NavItem>
+
+        </LinearLayout>
+    </com.mio.ui.view.DesignScaleLayout>
+
+    <com.mio.ui.view.DesignScaleLayout
+        android:id="@+id/top_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="112px"
+            android:gravity="center_vertical"
+            android:paddingEnd="12px">
+
+            <LinearLayout
+                android:id="@+id/account"
+                android:layout_width="wrap_content"
+                android:layout_height="68px"
+                android:background="@drawable/bg_nv_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minWidth="242px"
+                android:paddingStart="8px"
+                android:paddingEnd="14px">
+
+                <FrameLayout
+                    android:layout_width="62px"
+                    android:layout_height="62px"
+                    android:background="@drawable/bg_nv_avatar">
+
+                    <com.tungsten.fcllibrary.component.view.FCLImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="11px" />
+
+                    <View
+                        android:layout_width="13px"
+                        android:layout_height="13px"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/bg_nv_dot" />
+                </FrameLayout>
 
                 <com.tungsten.fcllibrary.component.view.FCLTextView
                     android:id="@+id/account_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginHorizontal="18px"
+                    android:minWidth="104px"
+                    android:ellipsize="end"
+                    android:maxWidth="200px"
                     android:singleLine="true"
                     android:text="@string/account_state_no_account"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/avatar"
-                    app:use_theme_color="true" />
+                    android:textColor="#FFFFFF"
+                    android:textSize="20px"
+                    android:textStyle="bold" />
 
-                <com.tungsten.fcllibrary.component.view.FCLTextView
-                    android:id="@+id/account_hint"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:singleLine="true"
-                    android:text="@string/account_state_add"
-                    android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/account_name"
-                    app:use_theme_color="true" />
+                <ImageView
+                    android:layout_width="30px"
+                    android:layout_height="30px"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nv_chevron" />
+            </LinearLayout>
 
+            <View
+                android:layout_width="1px"
+                android:layout_height="74px"
+                android:layout_marginHorizontal="12px"
+                android:background="#33FFFFFF" />
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- 版本卡片：图标 + 版本名 + 组件摘要，点击进入版本选择，齿轮进入版本设置 -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/version_card"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="10dp"
+            <ImageView
+                android:id="@+id/window_minimize"
+                android:layout_width="62px"
+                android:layout_height="62px"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
+                android:contentDescription="@string/nv_minimize"
                 android:focusable="true"
-                android:paddingStart="8dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="4dp"
-                android:paddingBottom="6dp"
-                android:stateListAnimator="@xml/anim_scale"
-                app:layout_constraintBottom_toTopOf="@id/start"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
+                android:padding="17px"
+                android:src="@drawable/ic_nv_minimize" />
 
-                <com.tungsten.fcllibrary.component.view.FCLImageView
-                    android:id="@+id/icon"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:scaleType="fitCenter"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <com.tungsten.fcllibrary.component.view.FCLTextView
-                    android:id="@+id/version_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:ellipsize="marquee"
-                    android:marqueeRepeatLimit="marquee_forever"
-                    android:singleLine="true"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toStartOf="@id/go_setting"
-                    app:layout_constraintStart_toEndOf="@id/icon"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:use_theme_color="true"
-                    tools:text="1.21.1-Forge" />
-
-                <com.tungsten.fcllibrary.component.view.FCLTextView
-                    android:id="@+id/version_hint"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:ellipsize="end"
-                    android:singleLine="true"
-                    android:textSize="11sp"
-                    android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/go_setting"
-                    app:layout_constraintStart_toEndOf="@id/icon"
-                    app:layout_constraintTop_toBottomOf="@id/version_name"
-                    app:use_theme_color="true"
-                    tools:text="1.21.1, Forge:47.2.0" />
-
-                <com.tungsten.fcllibrary.component.view.FCLImageButton
-                    android:id="@+id/go_setting"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:src="@drawable/ic_baseline_settings_24"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:no_padding="true"
-                    app:use_theme_color="true" />
-
-                <com.tungsten.fcllibrary.component.view.FCLProgressBar
-                    android:id="@+id/version_progress"
-                    android:layout_width="wrap_content"
-                    android:layout_height="0dp"
-                    android:orientation="horizontal"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/start"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10dp"
-                android:layout_marginBottom="10dp"
+            <ImageView
+                android:id="@+id/window_maximize"
+                android:layout_width="62px"
+                android:layout_height="62px"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
-                android:elevation="200dp"
+                android:contentDescription="@string/nv_maximize"
                 android:focusable="true"
-                android:paddingVertical="10dp"
-                android:stateListAnimator="@xml/anim_scale"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
+                android:padding="17px"
+                android:src="@drawable/ic_nv_maximize" />
 
-                <com.tungsten.fcllibrary.component.view.FCLImageView
-                    android:id="@+id/icon_start"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_start"
-                    app:layout_constraintBottom_toBottomOf="@id/text_start"
-                    app:layout_constraintEnd_toStartOf="@id/text_start"
-                    app:layout_constraintHorizontal_chainStyle="packed"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/text_start"
-                    app:use_theme_color="true" />
+            <ImageView
+                android:id="@+id/window_close"
+                android:layout_width="62px"
+                android:layout_height="62px"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/nv_close"
+                android:focusable="true"
+                android:padding="17px"
+                android:src="@drawable/ic_nv_close" />
 
-                <com.tungsten.fcllibrary.component.view.FCLTextView
-                    android:id="@+id/text_start"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/launch"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/icon_start"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:use_theme_color="true" />
+        </LinearLayout>
+    </com.mio.ui.view.DesignScaleLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.mio.ui.view.DesignScaleLayout
+        android:id="@+id/status_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56px"
+            android:background="@drawable/bg_nv_status"
+            android:gravity="center_vertical"
+            android:paddingStart="38px">
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            <View
+                android:layout_width="20px"
+                android:layout_height="20px"
+                android:background="@drawable/bg_nv_dot" />
+
+            <TextView
+                android:id="@+id/status_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20px"
+                android:maxLines="1"
+                android:text="@string/nv_ready"
+                android:textColor="#4CD964"
+                android:textSize="19px" />
+        </LinearLayout>
+    </com.mio.ui.view.DesignScaleLayout>
+
+    <com.mio.ui.view.WaveProgressView
+        android:id="@+id/download_wave_progress"
+        android:layout_width="150dp"
+        android:layout_height="20dp"
+        android:layout_marginEnd="12dp"
+        android:elevation="4dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/status_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/status_bar" />
+
+    <FrameLayout
+        android:id="@+id/right_menu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_right_menu"
+        android:clickable="true"
+        android:elevation="100dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/status_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.3">
 
         <com.mio.ui.view.DownloadSlidePanel
             android:id="@+id/download_panel"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="invisible"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/ui_layout"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintEnd_toStartOf="@id/right_menu"
-        app:layout_constraintStart_toEndOf="@+id/left_menu" />
-
-    <com.tungsten.fcllibrary.component.view.FCLDynamicIsland
-        android:id="@+id/title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="15dp"
-        android:stateListAnimator="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent" />
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

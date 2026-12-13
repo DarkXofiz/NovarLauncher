@@ -1,0 +1,16 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <layer-list>
+            <item>
+                <shape><solid android:color="#C9CDDA" /><corners android:radius="12px" /></shape>
+            </item>
+            <item android:left="7px">
+                <shape><solid android:color="#FF2B2E36" /><corners android:radius="10px" /></shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <shape><solid android:color="#22FFFFFF" /><corners android:radius="12px" /></shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>
